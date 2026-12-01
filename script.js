@@ -1,41 +1,34 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Perguntas com 4 alternativas (serão embaralhadas automaticamente a cada jogada)
+    // Perguntas de avaliação imparcial (qualquer opção escolhida soma 10 pontos)
     const questions = [
         {
-            question: "1. Como você avalia a recepção e o atendimento dos nossos funcionários hoje?",
+            question: "1. Como foi a recepção e o atendimento da nossa equipe hoje?",
             options: [
-                { text: "Excelente! Fui recebido com muita simpatia e atenção.", isCorrect: true },
-                { text: "Razoável, poderia ser um pouco mais cordial.", isCorrect: false },
-                { text: "Demorou para me atenderem e faltou atenção.", isCorrect: false },
-                { text: "Achei o atendimento um pouco apressado e distante.", isCorrect: false }
+                "Excelente! Fui atendido com muita simpatia e atenção.",
+                "Bom, fui bem atendido no geral.",
+                "Razoável, poderia ter sido um pouco mais atencioso.",
+                "Demorou para me atenderem e precisa melhorar."
             ]
         },
         {
             question: "2. O que você achou do ambiente e do aconchego da Serenata Cafeteria?",
             options: [
-                { text: "Super aconchegante, limpo e ideal para bons momentos!", isCorrect: true },
-                { text: "Um pouco barulhento e desconfortável.", isCorrect: false },
-                { text: "Normal, nada de especial no espaço.", isCorrect: false },
-                { text: "Faltou um pouco mais de organização nas mesas.", isCorrect: false }
+                "Super aconchegante, limpo e agradável!",
+                "Gostei bastante do espaço e da música/clima.",
+                "Achei normal, cumpriu o esperado.",
+                "Estava um pouco desconfortável ou barulhento hoje."
             ]
         },
         {
-            question: "3. Como foi o tempo de espera pelo seu café ou pedido?",
+            question: "3. Como você avalia o tempo de espera e a qualidade do seu pedido?",
             options: [
-                { text: "Rápido e dentro do tempo ideal, chegou fresquinho!", isCorrect: true },
-                { text: "Demorou muito mais do que eu esperava.", isCorrect: false },
-                { text: "Achei um pouco lento em comparação a outros dias.", isCorrect: false },
-                { text: "Demorou e o pedido veio quase frio.", isCorrect: false }
+                "Chegou rápido, fresquinho e muito saboroso!",
+                "Tempo de espera bom e pedido bem servido.",
+                "Demorou um pouco mais do que eu esperava.",
+                "Achei lento ou o pedido não veio como eu esperava."
             ]
         }
     ];
-
-    // Limpa os dados antigos de teste uma única vez
-     if (!localStorage.getItem("serenataResetProducao")) {
-        localStorage.removeItem("serenataRanking");
-        localStorage.removeItem("serenataInProgress");
-        localStorage.setItem("serenataResetProducao", "true");
-    }
 
     // Variáveis de estado do jogo
     let playerName = "";
@@ -77,18 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const noCouponBox = document.getElementById("no-coupon-box");
     const rankingBody = document.getElementById("ranking-body");
     const btnRestart = document.getElementById("btn-restart");
-
-    // Função para embaralhar as alternativas aleatoriamente (Fisher-Yates)
-    function shuffleOptions(array) {
-        const copy = array.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const temp = copy[i];
-            copy[i] = copy[j];
-            copy[j] = temp;
-        }
-        return copy;
-    }
 
     // Normaliza o nome para evitar duplicados com maiúsculas ou acentos
     function normalizeName(name) {
@@ -223,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Carregar Pergunta com as 4 alternativas em ordem aleatória
+    // Carregar Pergunta (mantendo a escala natural de avaliação)
     function loadQuestion() {
         clearInterval(timerInterval);
         isAnswering = false;
@@ -233,16 +214,13 @@ document.addEventListener("DOMContentLoaded", function () {
         currentScoreEl.textContent = "Pontos: " + score;
         questionText.textContent = currentQ.question;
 
-        const shuffled = shuffleOptions(currentQ.options);
-
         optionsContainer.innerHTML = "";
-        shuffled.forEach(function (optionObj) {
+        currentQ.options.forEach(function (optionText) {
             const btn = document.createElement("button");
             btn.classList.add("option-btn");
-            btn.textContent = optionObj.text;
-            btn.dataset.correct = optionObj.isCorrect ? "true" : "false";
+            btn.textContent = optionText;
             btn.addEventListener("click", function () {
-                handleAnswer(optionObj.isCorrect, btn);
+                handleAnswer(btn);
             });
             optionsContainer.appendChild(btn);
         });
@@ -257,41 +235,41 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (timeLeftEl) timeLeftEl.textContent = QUESTION_TIME;
         if (pacmanEl) pacmanEl.style.left = "0%";
-if (eatenTrackEl) eatenTrackEl.style.width = "0%";
-timerInterval = setInterval(function () {
-const elapsed = Date.now() - startTime;
-const progress = Math.min((elapsed / totalMs) * 100, 100);
-const secondsLeft = Math.max(Math.ceil((totalMs - elapsed) / 1000), 0);
-if (timeLeftEl) timeLeftEl.textContent = secondsLeft;
-if (pacmanEl) pacmanEl.style.left = progress + "%";
-if (eatenTrackEl) eatenTrackEl.style.width = progress + "%";
-if (elapsed >= totalMs) {
-clearInterval(timerInterval);
-nextStep();
-}
-}, 50);
-}
-// Verificar Resposta
-function handleAnswer(isCorrect, clickedBtn) {
-if (isAnswering) return;
-isAnswering = true;
-clearInterval(timerInterval);
-const allButtons = optionsContainer.querySelectorAll(".option-btn");
-allButtons.forEach(function (btn) {
-btn.disabled = true;
-if (btn.dataset.correct === "true") {
-btn.classList.add("correct");
-}
-});
-if (isCorrect) {
-score += 10;
-currentScoreEl.textContent = "Pontos: " + score;
-} else {
-clickedBtn.classList.add("wrong");
-}
+        if (eatenTrackEl) eatenTrackEl.style.width = "0%";
+
+        timerInterval = setInterval(function () {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min((elapsed / totalMs) * 100, 100);
+            const secondsLeft = Math.max(Math.ceil((totalMs - elapsed) / 1000), 0);
+
+            if (timeLeftEl) timeLeftEl.textContent = secondsLeft;
+            if (pacmanEl) pacmanEl.style.left = progress + "%";
+            if (eatenTrackEl) eatenTrackEl.style.width = progress + "%";
+
+            if (elapsed >= totalMs) {
+                clearInterval(timerInterval);
+                nextStep();
+            }
+        }, 50);
+    }
+
+    // Registrar Escolha (qualquer alternativa escolhida soma 10 pontos com cor neutra)
+    function handleAnswer(clickedBtn) {
+        if (isAnswering) return;
+        isAnswering = true;
+        clearInterval(timerInterval);
+
+        const allButtons = optionsContainer.querySelectorAll(".option-btn");
+        allButtons.forEach(function (btn) {
+            btn.disabled = true;
+        });
+
+        clickedBtn.classList.add("selected");
+        score += 10;
+        currentScoreEl.textContent = "Pontos: " + score;
 setTimeout(function () {
 nextStep();
-}, 900);
+}, 650);
 }
 // Avançar para próxima pergunta ou tela de estrelas
 function nextStep() {
@@ -372,7 +350,7 @@ return b.points - a.points || b.stars - a.stars;
 });
 localStorage.setItem("serenataRanking", JSON.stringify(ranking));
 }
-// Renderizar Tabela do Ranking com colunas perfeitamente alinhadas
+// Renderizar Tabela do Ranking com colunas alinhadas
 function renderRanking() {
 const ranking = JSON.parse(localStorage.getItem("serenataRanking")) || [];
 rankingBody.innerHTML = "";
