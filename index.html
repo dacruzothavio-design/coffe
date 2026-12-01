@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Game - Serenata Cafeteria</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Camada de Grãos de Café Caindo no Fundo -->
+    <div id="coffee-rain-container" class="coffee-rain-container" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- Cabeçalho com as Duas Logos Retangulares nos Cantos -->
+        <header class="header">
+            <div class="header-left">
+                <img src="serenata.png" alt="Logo Serenata Cafeteria" class="logo-rect" onerror="this.style.display='none'; document.getElementById('serenata-fallback').style.display='flex';">
+                <div id="serenata-fallback" class="serenata-fallback" style="display: none;">
+                    <span class="cup-icon">☕</span>
+                    <div>
+                        <strong>Serenata</strong>
+                        <small>CAFETERIA</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <img src="feedback-game.png" alt="Logo Feedback Game" class="logo-rect logo-game-bg">
+            </div>
+        </header>
+
+        <!-- TELA 1: Boas-vindas e Nome -->
+        <section id="screen-start" class="screen active">
+            <h1>Bem-vindo à Serenata!</h1>
+            <p class="subtitle">Responda 3 perguntas rápidas sobre sua experiência, avalie nosso espaço e concorra a um desconto especial.</p>
+            
+            <div class="rules-box">
+                <p>☕ <strong>Como funciona:</strong></p>
+                <ul>
+                    <li>Cada resposta correta vale <strong>10 pontos</strong>.</li>
+                    <li>Complete <strong>30 pontos</strong> e ganhe <strong>5% de DESCONTO</strong>!</li>
+                    <li>Você tem <strong>25 segundos</strong> por pergunta antes do Pac-Man comer tudo!</li>
+                </ul>
+            </div>
+
+            <div class="input-group">
+                <label for="player-name">Seu nome para o Ranking:</label>
+                <input type="text" id="player-name" placeholder="Digite seu nome aqui..." maxlength="25">
+                <span id="name-error" class="error-msg">Por favor, digite seu nome para começar.</span>
+            </div>
+
+            <button id="btn-start" class="btn-primary">Iniciar Avaliação ✨</button>
+        </section>
+
+        <!-- TELA 2: Quiz com Temporizador Pac-Man -->
+        <section id="screen-quiz" class="screen">
+            <div class="quiz-header">
+                <span id="question-counter" class="badge-pill">Pergunta 1 de 3</span>
+                <span id="current-score" class="badge-pill score-pill">Pontos: 0</span>
+            </div>
+
+            <!-- Barra do Pac-Man -->
+            <div class="pacman-timer-container">
+                <div class="timer-label">⏳ Tempo restante: <span id="time-left">25</span>s</div>
+                <div class="pacman-track">
+                    <div class="dots-line" id="dots-line"></div>
+                    <div class="eaten-track" id="eaten-track"></div>
+                    <div class="pacman" id="pacman">
+                        <div class="pacman-eye"></div>
+                        <div class="pacman-top"></div>
+                        <div class="pacman-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="question-text">Carregando pergunta...</h2>
+            <div id="options-container" class="options-grid">
+                <!-- Opções inseridas via JS -->
+            </div>
+        </section>
+
+        <!-- TELA 3: Avaliação 5 Estrelas -->
+        <section id="screen-rating" class="screen">
+            <h2>Avaliação Geral</h2>
+            <p class="subtitle">De 1 a 5 estrelas, qual nota você dá para sua experiência hoje na Serenata Cafeteria?</p>
+
+            <div class="stars-container" id="stars-container">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <p id="rating-text" class="rating-label">Toque nas estrelas para avaliar</p>
+
+            <button id="btn-finish-rating" class="btn-primary" disabled>Ver Resultado e Ranking 🏆</button>
+        </section>
+
+        <!-- TELA 4: Resultado e Ranking -->
+        <section id="screen-result" class="screen">
+            <div id="result-banner" class="result-card">
+                <h2 id="result-title">Obrigado por participar!</h2>
+                <p id="result-score-text">Você fez <strong>0 pontos</strong>.</p>
+                
+                <!-- Área do Cupom (aparece só com 30 pontos) -->
+                <div id="coupon-box" class="coupon-box hidden">
+                    <span class="coupon-badge">🎉 PARABÉNS! VOCÊ GANHOU!</span>
+                    <h3>5% DE DESCONTO</h3>
+                    <p>Apresente esta tela no caixa na sua compra:</p>
+                    <div class="coupon-code">SERENATA5</div>
+                </div>
+
+                <!-- Mensagem padrão para menos de 30 pontos -->
+                <div id="no-coupon-box" class="no-coupon-box hidden">
+                    <p>Sua avaliação é muito importante para continuarmos preparando o melhor café para você!</p>
+                </div>
+            </div>
+
+            <!-- Ranking -->
+            <div class="ranking-section">
+                <h3>🏆 Ranking de Participantes</h3>
+                <div class="table-wrapper">
+                    <table id="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nome</th>
+                                <th>Avaliação</th>
+                                <th>Pontos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-body">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button id="btn-restart" class="btn-secondary">Nova Avaliação</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

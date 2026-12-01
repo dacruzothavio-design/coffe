@@ -1,0 +1,750 @@
+:root {
+    --card-bg: rgba(248, 241, 229, 0.96);
+    --paper-base: #EDE2D0;
+    --coffee-dark: #3B2314;
+    --coffee-medium: #5C3A21;
+    --olive-green: #556B2F;
+    --olive-hover: #425324;
+    --caramel-gold: #D49B4B;
+    --pacman-caramel: #E8A838;
+    --pacman-highlight: #FFD275;
+    --border-color: #D2C2A8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--coffee-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    background-color: #24130A;
+    background-image: 
+        radial-gradient(circle at 78% 12%, rgba(204, 142, 92, 0.72) 0%, rgba(138, 86, 48, 0.42) 28%, transparent 60%),
+        radial-gradient(circle at 25% 75%, rgba(92, 54, 30, 0.45) 0%, transparent 55%),
+        linear-gradient(155deg, #54331E 0%, #2B170C 48%, #1C0E07 100%);
+}
+
+/* Camada dos Grãos de Café Caindo */
+.coffee-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.falling-bean {
+    position: absolute;
+    top: -80px;
+    width: 44px;
+    height: 58px;
+    background-image: url("grao-cafe.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: 
+        sepia(0.35) 
+        saturate(1.45) 
+        contrast(1.18) 
+        brightness(0.88) 
+        drop-shadow(0 0 6px rgba(212, 145, 85, 0.35))
+        drop-shadow(0 12px 16px rgba(10, 4, 1, 0.75));
+    opacity: 0.92;
+    animation: fallAndSpin linear infinite;
+}
+
+.falling-bean.blur-bg {
+    filter: 
+        blur(3.5px) 
+        sepia(0.45) 
+        brightness(0.75) 
+        drop-shadow(0 8px 10px rgba(10, 4, 1, 0.5));
+    opacity: 0.55;
+}
+
+@keyframes fallAndSpin {
+    0% {
+        transform: translateY(-80px) rotate(0deg) translateX(0px);
+    }
+    50% {
+        transform: translateY(50vh) rotate(180deg) translateX(18px);
+    }
+    100% {
+        transform: translateY(115vh) rotate(360deg) translateX(-12px);
+    }
+}
+
+/* Cartão Principal */
+.app-container {
+    position: relative;
+    z-index: 1;
+    background-color: var(--card-bg);
+    backdrop-filter: blur(8px);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 24px;
+    border: 2px solid rgba(212, 155, 75, 0.5);
+    box-shadow: 0 22px 48px rgba(15, 7, 3, 0.55), inset 0 0 30px rgba(212, 155, 75, 0.12);
+    padding: 28px 32px;
+    text-align: center;
+}
+
+/* Cabeçalho com as Duas Logos Retangulares nos Cantos */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+}
+
+.logo-rect {
+    width: 118px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2.5px solid var(--caramel-gold);
+    box-shadow: 0 4px 12px rgba(59, 35, 20, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.logo-rect:hover {
+    transform: scale(1.05);
+}
+
+.logo-game-bg {
+    background-color: #161321;
+    object-fit: contain;
+    padding: 4px;
+}
+
+/* Fallback caso a imagem da Serenata não carregue */
+.serenata-fallback {
+    align-items: center;
+    gap: 8px;
+    background-color: var(--paper-base);
+    padding: 6px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--caramel-gold);
+    text-align: left;
+}
+
+.serenata-fallback .cup-icon {
+    font-size: 1.4rem;
+}
+
+.serenata-fallback strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    line-height: 1.1;
+    color: var(--coffee-dark);
+}
+
+.serenata-fallback small {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: var(--olive-green);
+    font-weight: 600;
+}
+
+/* Tipografia */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee-dark);
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    color: var(--coffee-medium);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Controle de Telas */
+.screen {
+    display: none;
+    animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Regras e Input */
+.rules-box {
+    background-color: rgba(232, 222, 200, 0.7);
+    border-left: 4px solid var(--olive-green);
+    padding: 14px 18px;
+    border-radius: 10px;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.rules-box ul {
+    margin-top: 6px;
+    padding-left: 20px;
+}
+
+.rules-box li {
+    margin-bottom: 4px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFFDF9;
+    color: var(--coffee-dark);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--olive-green);
+    box-shadow: 0 0 0 4px rgba(85, 107, 47, 0.15);
+}
+
+.error-msg {
+    display: none;
+    color: #B71C1C;
+    font-size: 0.82rem;
+    margin-top: 5px;
+}
+
+/* Botões */
+.btn-primary, .btn-secondary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(59, 35, 20, 0.18);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--olive-green), #435623);
+    color: #FFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(85, 107, 47, 0.35);
+}
+
+.btn-primary:disabled {
+    background: #B5B8A8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-medium));
+    color: #F6EFE2;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+}
+
+/* Quiz e Temporizador Pac-Man */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.badge-pill {
+    background-color: var(--paper-base);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--coffee-medium);
+    border: 1px solid var(--border-color);
+}
+
+.score-pill {
+    background-color: var(--caramel-gold);
+    color: var(--coffee-dark);
+    border-color: transparent;
+}
+
+.pacman-timer-container {
+    background: linear-gradient(180deg, #2B180E 0%, #1F1109 100%);
+    padding: 12px 18px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    border: 1.5px solid rgba(212, 155, 75, 0.35);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.timer-label {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    text-align: right;
+    color: var(--caramel-gold);
+    font-weight: 600;
+}
+
+.pacman-track {
+    position: relative;
+    height: 30px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.dots-line {
+    width: 100%;
+    height: 8px;
+    background-image: 
+        radial-gradient(circle, #FFD54F 2px, transparent 2.5px),
+        radial-gradient(circle, #9CCC65 2px, transparent 2.5px),
+        radial-gradient(circle, #FF8A65 2px, transparent 2.5px);
+    background-size: 42px 8px;
+    background-position: 0 center, 14px center, 28px center;
+    background-repeat: repeat-x;
+    animation: pulseDots 1.2s infinite alternate;
+}
+
+@keyframes pulseDots {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.eaten-track {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(180deg, #2B180E 0%, #1F1109 100%);
+    z-index: 2;
+}
+
+.pacman {
+    position: absolute;
+    left: 0%;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    z-index: 3;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+}
+
+.pacman-eye {
+    position: absolute;
+    top: 4px;
+    left: 11px;
+    width: 3.5px;
+    height: 3.5px;
+    background-color: #2B180E;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.pacman-top, .pacman-bottom {
+    position: absolute;
+    width: 26px;
+    height: 13px;
+    left: 0;
+}
+
+.pacman-top {
+    top: 0;
+    background: linear-gradient(180deg, var(--pacman-highlight) 0%, var(--pacman-caramel) 100%);
+    border-radius: 13px 13px 0 0;
+    transform-origin: bottom center;
+    animation: chompTop 0.3s infinite alternate;
+}
+
+.pacman-bottom {
+    bottom: 0;
+    background: linear-gradient(180deg, var(--pacman-caramel) 0%, #C67D1A 100%);
+    border-radius: 0 0 13px 13px;
+    transform-origin: top center;
+    animation: chompBottom 0.3s infinite alternate;
+}
+
+@keyframes chompTop {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-34deg); }
+}
+
+@keyframes chompBottom {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(34deg); }
+}
+
+/* Opções de Resposta */
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    background-color: #FFFDF9;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: var(--coffee-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--caramel-gold);
+    background-color: #FBF4E6;
+    transform: translateX(4px);
+}
+
+.option-btn.correct {
+background-color: #E8F5E9;
+border-color: var(--olive-green);
+color: #1B5E20;
+font-weight: 600;
+transform: scale(1.02);
+}
+.option-btn.wrong {
+background-color: #FFEBEE;
+border-color: #C62828;
+color: #B71C1C;
+}
+/* Avaliação 5 Estrelas */
+.stars-container {
+display: flex;
+justify-content: center;
+gap: 12px;
+margin: 20px 0 10px;
+}
+.star {
+font-size: 3rem;
+color: #D2C2A8;
+cursor: pointer;
+transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s;
+user-select: none;
+}
+.star:hover, .star.active {
+color: #F5B041;
+transform: scale(1.2);
+text-shadow: 0 4px 12px rgba(245, 176, 65, 0.45);
+}
+.rating-label {
+font-size: 0.95rem;
+color: var(--coffee-medium);
+margin-bottom: 24px;
+font-weight: 500;
+}
+/* Tela de Resultado e Cupom */
+.hidden {
+display: none !important;
+}
+.result-card {
+background-color: rgba(232, 222, 200, 0.65);
+padding: 20px;
+border-radius: 16px;
+margin-bottom: 24px;
+border: 1px solid var(--border-color);
+}
+#result-score-text {
+font-size: 1.1rem;
+margin: 8px 0 16px;
+}
+.coupon-box {
+background: linear-gradient(135deg, var(--olive-green), #3E5020);
+color: #FFF;
+padding: 20px;
+border-radius: 14px;
+border: 2px dashed var(--caramel-gold);
+animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popIn {
+0% { transform: scale(0.85); opacity: 0; }
+100% { transform: scale(1); opacity: 1; }
+}
+.coupon-badge {
+display: inline-block;
+background-color: var(--caramel-gold);
+color: var(--coffee-dark);
+font-size: 0.75rem;
+font-weight: 700;
+padding: 4px 12px;
+border-radius: 20px;
+margin-bottom: 8px;
+}
+.coupon-box h3 {
+color: #FFF;
+font-size: 1.7rem;
+margin-bottom: 6px;
+}
+.coupon-box p {
+font-size: 0.85rem;
+opacity: 0.95;
+}
+.coupon-code {
+background-color: #FFF;
+color: var(--coffee-dark);
+font-weight: 700;
+font-size: 1.25rem;
+letter-spacing: 2px;
+padding: 8px 18px;
+border-radius: 8px;
+display: inline-block;
+margin-top: 10px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.no-coupon-box {
+font-size: 0.92rem;
+color: var(--coffee-medium);
+padding-top: 6px;
+}
+/* Ranking e Barra de Rolagem Estilizada */
+.ranking-section {
+text-align: left;
+}
+.ranking-section h3 {
+margin-bottom: 12px;
+font-size: 1.2rem;
+text-align: center;
+}
+.table-wrapper {
+max-height: 210px;
+overflow-y: auto;
+border: 1px solid var(--border-color);
+border-radius: 12px;
+background-color: #FFFDF9;
+scrollbar-width: thin;
+scrollbar-color: var(--caramel-gold) var(--paper-base);
+}
+.table-wrapper::-webkit-scrollbar {
+width: 7px;
+}
+.table-wrapper::-webkit-scrollbar-track {
+background: var(--paper-base);
+border-radius: 0 12px 12px 0;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+background-color: var(--caramel-gold);
+border-radius: 10px;
+border: 1.5px solid var(--paper-base);
+}
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+background-color: var(--coffee-medium);
+}
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.9rem;
+table-layout: fixed;
+}
+th, td {
+padding: 10px 14px;
+text-align: left;
+border-bottom: 1px solid var(--border-color);
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+th {
+background-color: var(--coffee-dark);
+color: #F6EFE2;
+position: sticky;
+top: 0;
+z-index: 2;
+}
+#ranking-table th:nth-child(1), #ranking-table td:nth-child(1) { width: 12%; }
+#ranking-table th:nth-child(2), #ranking-table td:nth-child(2) { width: 38%; }
+#ranking-table th:nth-child(3), #ranking-table td:nth-child(3) { width: 28%; color: #E8A838; }
+#ranking-table th:nth-child(4), #ranking-table td:nth-child(4) { width: 22%; text-align: right; }
+tr:nth-child(even) {
+background-color: rgba(232, 222, 200, 0.35);
+}
+
+/* =========================================================
+   RESPONSIVIDADE PARA TELEFONE E TELAS MENORES (MOBILE)
+   ========================================================= */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .app-container {
+        padding: 20px 18px;
+        border-radius: 18px;
+        margin-top: 8px;
+        margin-bottom: 16px;
+    }
+
+    /* Logos nos cantos proporcionais ao celular */
+    .header {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        gap: 8px;
+    }
+
+    .logo-rect {
+        width: 92px;
+        height: 60px;
+        border-radius: 10px;
+    }
+
+    /* Textos e títulos ajustados */
+    h1 {
+        font-size: 1.45rem;
+        line-height: 1.25;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+        line-height: 1.3;
+    }
+
+    .subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 16px;
+    }
+
+    .rules-box {
+        padding: 12px 14px;
+        font-size: 0.84rem;
+    }
+
+    /* Botões e Input confortáveis para toque */
+    .input-group input {
+        padding: 12px;
+        font-size: 16px; /* Evita zoom automático no iPhone ao digitar */
+    }
+
+    .option-btn {
+        padding: 12px 14px;
+        font-size: 0.88rem;
+        line-height: 1.4;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 13px;
+        font-size: 0.95rem;
+    }
+
+    /* Estrelas na tela de avaliação */
+    .stars-container {
+        gap: 8px;
+        margin: 16px 0 8px;
+    }
+
+    .star {
+        font-size: 2.5rem;
+    }
+
+    /* Cupom de desconto */
+    .coupon-box {
+        padding: 16px 12px;
+    }
+
+    .coupon-box h3 {
+        font-size: 1.45rem;
+    }
+
+    .coupon-code {
+        font-size: 1.1rem;
+        padding: 7px 14px;
+    }
+
+    /* Tabela do Ranking ajustada para tela estreita */
+    table {
+        font-size: 0.8rem;
+    }
+
+    th, td {
+        padding: 8px 6px;
+    }
+
+    #ranking-table th:nth-child(1), #ranking-table td:nth-child(1) { width: 13%; }
+    #ranking-table th:nth-child(2), #ranking-table td:nth-child(2) { width: 35%; }
+    #ranking-table th:nth-child(3), #ranking-table td:nth-child(3) { width: 30%; letter-spacing: -1px; }
+    #ranking-table th:nth-child(4), #ranking-table td:nth-child(4) { width: 22%; }
+}
+
+/* Ajuste extra para celulares muito pequenos (ex: iPhone SE / telas de 360px) */
+@media (max-width: 380px) {
+    .logo-rect {
+        width: 80px;
+        height: 52px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    .star {
+        font-size: 2.2rem;
+    }
+
+    table {
+        font-size: 0.74rem;
+    }
+}
