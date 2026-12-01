@@ -36,14 +36,14 @@
         <!-- TELA 1: Boas-vindas e Nome -->
         <section id="screen-start" class="screen active">
             <h1>Bem-vindo à Serenata!</h1>
-            <p class="subtitle">Responda 3 perguntas rápidas sobre sua experiência, avalie nosso espaço e concorra a um desconto especial.</p>
+            <p class="subtitle">Responda 3 perguntas rápidas sobre sua experiência, avalie nosso espaço e ganhe um desconto especial.</p>
             
             <div class="rules-box">
                 <p>☕ <strong>Como funciona:</strong></p>
                 <ul>
-                    <li>Cada resposta correta vale <strong>10 pontos</strong>.</li>
+                    <li>Cada pergunta respondida dentro do tempo vale <strong>10 pontos</strong>.</li>
                     <li>Complete <strong>30 pontos</strong> e ganhe <strong>5% de DESCONTO</strong>!</li>
-                    <li>Você tem <strong>25 segundos</strong> por pergunta antes do Pac-Man comer tudo!</li>
+                    <li>Seja sincero! Sua opinião ajuda a melhorar nossa cafeteria.</li>
                 </ul>
             </div>
 
@@ -106,7 +106,7 @@
                 <h2 id="result-title">Obrigado por participar!</h2>
                 <p id="result-score-text">Você fez <strong>0 pontos</strong>.</p>
                 
-                <!-- Área do Cupom (aparece só com 30 pontos) -->
+                <!-- Área do Cupom (aparece com 30 pontos) -->
                 <div id="coupon-box" class="coupon-box hidden">
                     <span class="coupon-badge">🎉 PARABÉNS! VOCÊ GANHOU!</span>
                     <h3>5% DE DESCONTO</h3>
@@ -114,9 +114,9 @@
                     <div class="coupon-code">SERENATA5</div>
                 </div>
 
-                <!-- Mensagem padrão para menos de 30 pontos -->
+                <!-- Mensagem caso o tempo tenha acabado em alguma pergunta -->
                 <div id="no-coupon-box" class="no-coupon-box hidden">
-                    <p>Sua avaliação é muito importante para continuarmos preparando o melhor café para você!</p>
+                    <p>Obrigado pelo seu feedback! O tempo acabou em uma das perguntas, mas sua opinião é muito importante para nós.</p>
                 </div>
             </div>
 
@@ -147,4 +147,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
