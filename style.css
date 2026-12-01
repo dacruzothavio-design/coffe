@@ -138,7 +138,6 @@ body {
     padding: 4px;
 }
 
-/* Fallback caso a imagem da Serenata não carregue */
 .serenata-fallback {
     align-items: center;
     gap: 8px;
@@ -435,7 +434,7 @@ h2 {
     100% { transform: rotate(34deg); }
 }
 
-/* Opções de Resposta */
+/* Opções de Resposta (Cor neutra e elegante sem certo/errado) */
 .options-grid {
     display: flex;
     flex-direction: column;
@@ -461,17 +460,14 @@ h2 {
     transform: translateX(4px);
 }
 
-.option-btn.correct {
-background-color: #E8F5E9;
-border-color: var(--olive-green);
-color: #1B5E20;
+/* Destaque neutro em caramelo/café quando o cliente escolhe qualquer opção */
+.option-btn.selected {
+background-color: #F5E6CC;
+border-color: var(--caramel-gold);
+color: var(--coffee-dark);
 font-weight: 600;
 transform: scale(1.02);
-}
-.option-btn.wrong {
-background-color: #FFEBEE;
-border-color: #C62828;
-color: #B71C1C;
+box-shadow: 0 4px 12px rgba(212, 155, 75, 0.25);
 }
 /* Avaliação 5 Estrelas */
 .stars-container {
@@ -622,129 +618,99 @@ z-index: 2;
 tr:nth-child(even) {
 background-color: rgba(232, 222, 200, 0.35);
 }
-
 /* =========================================================
-   RESPONSIVIDADE PARA TELEFONE E TELAS MENORES (MOBILE)
-   ========================================================= */
+RESPONSIVIDADE PARA TELEFONE E TELAS MENORES (MOBILE)
+========================================================= */
 @media (max-width: 600px) {
-    body {
-        padding: 12px;
-        align-items: flex-start;
-    }
-
-    .app-container {
-        padding: 20px 18px;
-        border-radius: 18px;
-        margin-top: 8px;
-        margin-bottom: 16px;
-    }
-
-    /* Logos nos cantos proporcionais ao celular */
-    .header {
-        margin-bottom: 16px;
-        padding-bottom: 12px;
-        gap: 8px;
-    }
-
-    .logo-rect {
-        width: 92px;
-        height: 60px;
-        border-radius: 10px;
-    }
-
-    /* Textos e títulos ajustados */
-    h1 {
-        font-size: 1.45rem;
-        line-height: 1.25;
-    }
-
-    h2 {
-        font-size: 1.2rem;
-        line-height: 1.3;
-    }
-
-    .subtitle {
-        font-size: 0.88rem;
-        margin-bottom: 16px;
-    }
-
-    .rules-box {
-        padding: 12px 14px;
-        font-size: 0.84rem;
-    }
-
-    /* Botões e Input confortáveis para toque */
-    .input-group input {
-        padding: 12px;
-        font-size: 16px; /* Evita zoom automático no iPhone ao digitar */
-    }
-
-    .option-btn {
-        padding: 12px 14px;
-        font-size: 0.88rem;
-        line-height: 1.4;
-    }
-
-    .btn-primary, .btn-secondary {
-        padding: 13px;
-        font-size: 0.95rem;
-    }
-
-    /* Estrelas na tela de avaliação */
-    .stars-container {
-        gap: 8px;
-        margin: 16px 0 8px;
-    }
-
-    .star {
-        font-size: 2.5rem;
-    }
-
-    /* Cupom de desconto */
-    .coupon-box {
-        padding: 16px 12px;
-    }
-
-    .coupon-box h3 {
-        font-size: 1.45rem;
-    }
-
-    .coupon-code {
-        font-size: 1.1rem;
-        padding: 7px 14px;
-    }
-
-    /* Tabela do Ranking ajustada para tela estreita */
-    table {
-        font-size: 0.8rem;
-    }
-
-    th, td {
-        padding: 8px 6px;
-    }
-
-    #ranking-table th:nth-child(1), #ranking-table td:nth-child(1) { width: 13%; }
-    #ranking-table th:nth-child(2), #ranking-table td:nth-child(2) { width: 35%; }
-    #ranking-table th:nth-child(3), #ranking-table td:nth-child(3) { width: 30%; letter-spacing: -1px; }
-    #ranking-table th:nth-child(4), #ranking-table td:nth-child(4) { width: 22%; }
+body {
+padding: 12px;
+align-items: flex-start;
 }
-
-/* Ajuste extra para celulares muito pequenos (ex: iPhone SE / telas de 360px) */
+.app-container {
+padding: 20px 18px;
+border-radius: 18px;
+margin-top: 8px;
+margin-bottom: 16px;
+}
+.header {
+margin-bottom: 16px;
+padding-bottom: 12px;
+gap: 8px;
+}
+.logo-rect {
+width: 92px;
+height: 60px;
+border-radius: 10px;
+}
+h1 {
+font-size: 1.45rem;
+line-height: 1.25;
+}
+h2 {
+font-size: 1.2rem;
+line-height: 1.3;
+}
+.subtitle {
+font-size: 0.88rem;
+margin-bottom: 16px;
+}
+.rules-box {
+padding: 12px 14px;
+font-size: 0.84rem;
+}
+.input-group input {
+padding: 12px;
+font-size: 16px;
+}
+.option-btn {
+padding: 12px 14px;
+font-size: 0.88rem;
+line-height: 1.4;
+}
+.btn-primary, .btn-secondary {
+padding: 13px;
+font-size: 0.95rem;
+}
+.stars-container {
+gap: 8px;
+margin: 16px 0 8px;
+}
+.star {
+font-size: 2.5rem;
+}
+.coupon-box {
+padding: 16px 12px;
+}
+.coupon-box h3 {
+font-size: 1.45rem;
+}
+.coupon-code {
+font-size: 1.1rem;
+padding: 7px 14px;
+}
+table {
+font-size: 0.8rem;
+}
+th, td {
+padding: 8px 6px;
+}
+#ranking-table th:nth-child(1), #ranking-table td:nth-child(1) { width: 13%; }
+#ranking-table th:nth-child(2), #ranking-table td:nth-child(2) { width: 35%; }
+#ranking-table th:nth-child(3), #ranking-table td:nth-child(3) { width: 30%; letter-spacing: -1px; }
+#ranking-table th:nth-child(4), #ranking-table td:nth-child(4) { width: 22%; }
+}
 @media (max-width: 380px) {
-    .logo-rect {
-        width: 80px;
-        height: 52px;
-    }
-
-    h1 {
-        font-size: 1.3rem;
-    }
-
-    .star {
-        font-size: 2.2rem;
-    }
-
-    table {
-        font-size: 0.74rem;
-    }
+.logo-rect {
+width: 80px;
+height: 52px;
+}
+h1 {
+font-size: 1.3rem;
+}
+.star {
+font-size: 2.2rem;
+}
+table {
+font-size: 0.74rem;
+}
 }
