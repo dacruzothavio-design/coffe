@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectedStars = 0;
     let timerInterval = null;
     let isAnswering = false;
-    const QUESTION_TIME = 25;
+    const QUESTION_TIME = 45;
 
     // Elementos do DOM
     const screens = {
